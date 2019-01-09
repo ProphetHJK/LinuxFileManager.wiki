@@ -1,6 +1,4 @@
-# 操作系统课程设计实验报告
-
-## LinuxFileMangaer模拟文件管理系统
+# LinuxFileMangaer模拟文件管理系统
 
 
 ### 一、 **实验环境**
