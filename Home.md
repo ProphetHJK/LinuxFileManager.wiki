@@ -62,9 +62,9 @@ _renamed DIRECTORY TARGETNAME_ 重命名目录
 _df_        显示文件系统信息
 
 #### 2.3 流程图
-
+![](https://raw.githubusercontent.com/ProphetHJK/LinuxFileManager/master/pic/%E6%B5%81%E7%A8%8B%E5%9B%BE.png)
 #### 2.4 类图
-
+![](https://raw.githubusercontent.com/ProphetHJK/LinuxFileManager/master/pic/%E7%B1%BB%E5%9B%BE.png)
 ### 三、 **代码分析**
 
 #### 3.1 knode.h
@@ -781,13 +781,13 @@ void  FileManager::deleteDir(knode \*node)
 
 ### 四、 **实验结果**
 
-
+![](https://raw.githubusercontent.com/ProphetHJK/LinuxFileManager/master/pic/%E5%BC%80%E5%A7%8B%E7%95%8C%E9%9D%A2.png)
 图4.1 开始界面
 
-
+![](https://raw.githubusercontent.com/ProphetHJK/LinuxFileManager/master/pic/help%E5%91%BD%E4%BB%A4.png)
 图4.2 help命令
 
-
+![](https://raw.githubusercontent.com/ProphetHJK/LinuxFileManager/master/pic/%E5%90%84%E7%A7%8D%E5%91%BD%E4%BB%A4%E7%BB%84%E5%90%88.png)
 图4.3 各种命令组合
 
 ### 五、 **实验总结**
