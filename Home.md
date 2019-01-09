@@ -128,6 +128,7 @@ public:
 
 #### 3.2 Context.h
 
+```C++
 #include\&lt;cstdlib\&gt;
 
 #include\&lt;string.h\&gt;
@@ -169,6 +170,7 @@ public:
  long getSize();
 
 };
+```
 
 #### 3.3 FileManager.h
 
