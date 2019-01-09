@@ -49,9 +49,9 @@ mvd SOURCEDIRECTORY TARGET (递归)移动目录至目标目录
 
 cp SOURCE TARGET    复制文件至目标目录
 
-cpd SOURCEDIRECTORY TARGET_ 递归复制目录到目标目录
+cpd SOURCEDIRECTORY TARGET 递归复制目录到目标目录
 
-vi FILE_       编辑文件，需要输入新的文本
+vi FILE       编辑文件，需要输入新的文本
 
 cat FILE              查看文件内容
 
