@@ -69,107 +69,107 @@ _df_        显示文件系统信息
 
 #### 3.1 knode.h
 
-#include&quot;Context.h&quot;
+`#include&quot;Context.h&quot;`
 
-using namespace std;
+`using namespace std;`
 
-//inode的简化,单个文件的基本信息
+`//inode的简化,单个文件的基本信息`
 
-class knode
+`class knode`
 
-{
+`{`
 
-private:
+`private:`
 
-string filename;//文件名
+`string filename;//文件名`
 
-string pathname;//绝对路径
+`string pathname;//绝对路径`
 
-int nodeid;//node编号，按照创建顺序指定
+`int nodeid;//node编号，按照创建顺序指定`
 
-long ctime;//最后修改时间,也能表示创建时间
+`long ctime;//最后修改时间,也能表示创建时间`
 
-long vtime;//最后访问时间
+`long vtime;//最后访问时间`
 
-unsigned long bytesize;//文件大小（字节）最大4GB
+`unsigned long bytesize;//文件大小（字节）最大4GB`
 
-Context \*context;//文件内容
+`Context \*context;//文件内容`
 
-knode \*parent;//父节点的指针
+`knode \*parent;//父节点的指针`
 
-vector\&lt;knode\*\&gt; child\_list;//子节点的向量指针
+`vector\&lt;knode\*\&gt; child\_list;//子节点的向量指针`
 
-public:
+`public:`
 
-//构造函数
+`//构造函数`
 
-knode(string name, bool dir, knode \*parentnode);
+`knode(string name, bool dir, knode \*parentnode);`
 
-~knode();
+`~knode();`
 
-//加入父节点，每次一个
+`//加入父节点，每次一个`
 
-void addChildnode(knode \*childnode);
+`void addChildnode(knode \*childnode);`
 
-//加入子节点，每次一个
+`//加入子节点，每次一个`
 
-void setParent(knode \*parentnode);
+`void setParent(knode \*parentnode);`
 
-//移除子节点，每次一个
+`//移除子节点，每次一个`
 
-void removeChild(knode \*childnode);
+`void removeChild(knode \*childnode);`
 
-bool isdir;//是否为目录
+`bool isdir;//是否为目录`
 
-//显示目录下文件
+`//显示目录下文件`
 
-void showChild();
+`void showChild();`
 
-//计算路径,返回路径string
+`//计算路径,返回路径string`
 
-string getPath();
+`string getPath();`
 
-//获取Unix时间戳
+`//获取Unix时间戳`
 
-long getTime();
+`long getTime();`
 
-//目录下文件名是否重复
+`//目录下文件名是否重复`
 
-bool isDuplicate(string filename, bool isdir);
+`bool isDuplicate(string filename, bool isdir);`
 
-//检索子节点
+`//检索子节点`
 
-knode\* findKnode(string name,bool dir);
+`knode\* findKnode(string name,bool dir);`
 
-//完全复制信息
+`//完全复制信息`
 
-knode\* copyKnode();
+`knode\* copyKnode();`
 
-Context\* getcontext();
+`Context\* getcontext();`
 
-string getfilename();
+`string getfilename();`
 
-long getvtime();
+`long getvtime();`
 
-long getctime();
+`long getctime();`
 
-long getbytesize();
+`long getbytesize();`
 
-void setfilename(string name);
+`void setfilename(string name);`
 
-void setctime();
+`void setctime();`
 
-void setvtime();
+`void setvtime();`
 
-void setbytesize(long size);
+`void setbytesize(long size);`
 
-knode\* getParent();
+`knode\* getParent();`
 
-int getNodeid();
+`int getNodeid();`
 
-vector\&lt;knode\*\&gt; &amp;getchildlist();
+`vector\&lt;knode\*\&gt; &amp;getchildlist();`
 
-};
+`};`
 
 #### 3.2 Context.h
 
