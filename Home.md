@@ -129,460 +129,248 @@ public:
 #### 3.2 Context.h
 
 ```C++
-#include\&lt;cstdlib\&gt;
-
-#include\&lt;string.h\&gt;
-
-#include\&lt;sys/stat.h\&gt;
-
-#include\&lt;sys/types.h\&gt;
-
-#include\&lt;sys/time.h\&gt;
-
-#include\&lt;cstdio\&gt;
-
-#include\&lt;cstring\&gt;
-
-#include\&lt;iostream\&gt;
-
-#include\&lt;algorithm\&gt;
-
+#include<cstdlib>
+#include<string.h>
+#include<sys/stat.h>
+#include<sys/types.h>
+#include<sys/time.h>
+#include<cstdio>
+#include<cstring>
+#include<iostream>
+#include<algorithm>
 using namespace std;
-
 class Context
-
 {
-
 private:
-
- string str; //字符串信息，用于文本文件
-
- long size; //占用大小
-
+	string str; //字符串信息，用于文本文件
+	long size; //占用大小
 public:
-
- Context();
-
- void setStr(string tmp);
-
- string\* getStr();
-
- long getSize();
-
+	Context();
+	void setStr(string tmp);
+	string* getStr();
+	long getSize();
 };
 ```
 
 #### 3.3 FileManager.h
 
-#include &quot;knode.h&quot;
+```C++
+#include "knode.h"
 
 class FileManager
-
 {
-
 private:
-
- long long maxspace;//最大空间
-
- vector\&lt;knode\*\&gt; fileblocks;//记录文件信息
-
- long long freespace;//剩余空间
-
- long long usedspace;//已使用空间
-
- knode \*nowdir;//当前目录
-
- knode \*rootdir;//根目录knode
-
+	long long maxspace;//最大空间
+	vector<knode*> fileblocks;//记录文件信息
+	long long freespace;//剩余空间
+	long long usedspace;//已使用空间
+	knode *nowdir;//当前目录
+	knode *rootdir;//根目录knode
 public:
-
- //初始化
-
- FileManager();
-
- //删除文件
-
- void deleteFile(knode \*node);
-
- //删除文件
-
- void deleteDir(knode \*node);
-
- //创建文件
-
- knode\* createFile(string name, knode \*parent);
-
- //创建目录
-
- knode\* createDir(string name,  knode \*parent);
-
- //创建文件在当前目录
-
- knode\* createFile(string name);
-
- //创建目录在当前目录
-
- knode\* createDir(string name);
-
- //重命名文件
-
- void renameFile(string newname, knode \*node);
-
- //重命名目录
-
- void renameDir(string newname, knode \*node);
-
- //移动文件
-
- void moveFile(knode \*node,knode \*newdir);
-
- //移动目录
-
- void moveDir(knode \*node,knode \*newdir);
-
- //复制文件
-
- void copyFile(knode \*node, knode \*newdir);
-
- //复制目录
-
- void copyDir(knode \*node, knode \*newdir);
-
- //显示当前目录下所有文件及目录
-
- void showFile();
-
- //进入目录
-
- void enterDir(string dir);
-
- //根据string解析knode
-
- knode \*findFile(string filename,bool isdir);
-
- //显示绝对路径
-
- void showPWD(knode \*node);
-
- //获取当前目录
-
- knode\* getNowdir();
-
- //文本内容修改
-
- void editText(knode \*node,string str);
-
- //文本内容获取
-
- string \*catText(knode \*node);
-
- //获取文件系统信息
-
- void showDf();
-
- void test();
-
+	
+	//初始化
+	FileManager();
+	//删除文件
+	void deleteFile(knode *node);
+	//删除文件
+	void deleteDir(knode *node);
+	//创建文件
+	knode* createFile(string name, knode *parent);
+	//创建目录
+	knode* createDir(string name,  knode *parent);
+	//创建文件在当前目录
+	knode* createFile(string name);
+	//创建目录在当前目录
+	knode* createDir(string name);
+	//重命名文件
+	void renameFile(string newname, knode *node);
+	//重命名目录
+	void renameDir(string newname, knode *node);
+	//移动文件
+	void moveFile(knode *node,knode *newdir);
+	//移动目录
+	void moveDir(knode *node,knode *newdir);
+	//复制文件
+	void copyFile(knode *node, knode *newdir);
+	//复制目录
+	void copyDir(knode *node, knode *newdir);
+	//显示当前目录下所有文件及目录
+	void showFile();
+	//进入目录
+	void enterDir(string dir);
+	//根据string解析knode
+	knode *findFile(string filename,bool isdir);
+	//显示绝对路径
+	void showPWD(knode *node);
+	//获取当前目录
+	knode* getNowdir();
+	//文本内容修改
+	void editText(knode *node,string str);
+	//文本内容获取
+	string *catText(knode *node);
+	//获取文件系统信息
+	void showDf();
+	void test();
 };
+```
 
 #### 3.4 main.cpp
 
+```C++
+#include"FileManager.h"
 using namespace std;
-
 //交互界面
-
-void StartMenu(FileManager \*filemanager)
-
+void StartMenu(FileManager *filemanager)
 {
-
- string command;
-
- string command1;
-
- cout \&lt;\&lt; &quot;Welcome to LinuxFileManager!&quot; \&lt;\&lt; endl;
-
- cout \&lt;\&lt; &quot;Use \&quot;help\&quot; to see what you can do.&quot; \&lt;\&lt; endl;
-
- while (1)
-
- {
-
-  cout \&lt;\&lt; &quot;ubuntu@ubuntu:&quot;;
-
-  filemanager-\&gt;showPWD(filemanager-\&gt;getNowdir());
-
-  cout\&lt;\&lt;&quot;~$ &quot;;
-
-  cin \&gt;\&gt; command;
-
-  if (command == &quot;help&quot;)
-
-  {
-
-   cout \&lt;\&lt; &quot;ls\t\t\t\tList information about the FILEs (the current directory by default)&quot; \&lt;\&lt; endl;
-
-   cout \&lt;\&lt; &quot;pwd\t\t\t\tShow absolute path&quot; \&lt;\&lt; endl;
-
-   cout \&lt;\&lt; &quot;cd DIRECTORY\t\t\tEnter CHILD-DIRECTORY(use ./ enter Parent DIRECTORY)&quot; \&lt;\&lt; endl;
-
-   cout \&lt;\&lt; &quot;mkdir DIRECTORY\t\tCreate the DIRECTORY(ies), if they do not already exist.&quot; \&lt;\&lt; endl;
-
-   cout \&lt;\&lt; &quot;touch FILE\t\t\tUpdate the access and modification times of each FILE to the current time.&quot; \&lt;\&lt; endl;
-
-   cout \&lt;\&lt; &quot;rm FILE\t\t\t\tRemove (unlink) the FILE(s)&quot; \&lt;\&lt; endl;
-
-   cout \&lt;\&lt; &quot;rmd DIRECTORY\t\t\tRemove directories and their contents recursively&quot; \&lt;\&lt; endl;
-
-   cout \&lt;\&lt; &quot;mv SOURCE TARGET\t\tMove SOURCE(s) to DIRECTORY&quot; \&lt;\&lt; endl;
-
-   cout \&lt;\&lt; &quot;mvd SOURCEDIRECTORY TARGET\tMove SOURCEDIRECTORY to DIRECTORY&quot; \&lt;\&lt; endl;
-
-   cout \&lt;\&lt; &quot;cp SOURCE TARGET\t\tCopy SOURCE to DIRECTORY&quot; \&lt;\&lt; endl;
-
-   cout \&lt;\&lt; &quot;cpd SOURCEDIRECTORY TARGET\tCopy SOURCEDIRECTORY to DIRECTORY&quot; \&lt;\&lt; endl;
-
-   cout \&lt;\&lt; &quot;vi FILE\t\t\t\tEDIT FILE&quot; \&lt;\&lt; endl;
-
-   cout \&lt;\&lt; &quot;cat FILE\t\t\tConcatenate FILE to standard output&quot; \&lt;\&lt; endl;
-
-   cout \&lt;\&lt; &quot;rename FILE TARGETNAME\t\tRename file&quot; \&lt;\&lt; endl;
-
-   cout \&lt;\&lt; &quot;renamed DIRECTORY TARGETNAME\tRename dictionary&quot; \&lt;\&lt; endl;
-
-   cout \&lt;\&lt; &quot;df\t\t\t\tShow information about the file system&quot; \&lt;\&lt; endl;
-
-  }
-
-  else if (command == &quot;ls&quot;)
-
-  {
-
-   filemanager-\&gt;showFile();
-
-  }
-
-  else if (command == &quot;cd&quot;)
-
-  {
-
-   cin \&gt;\&gt; command;
-
-   filemanager-\&gt;enterDir(command);
-
-  }
-
-  else if (command == &quot;pwd&quot;)
-
-  {
-
-   filemanager-\&gt;showPWD(filemanager-\&gt;getNowdir());
-
-   cout \&lt;\&lt; endl;
-
-  }
-
-  else if (command == &quot;mkdir&quot;)
-
-  {
-
-   cin \&gt;\&gt; command;
-
-   filemanager-\&gt;createDir(command);
-
-  }
-
-  else if (command == &quot;touch&quot;)
-
-  {
-
-   cin \&gt;\&gt; command;
-
-   filemanager-\&gt;createFile(command);
-
-  }
-
-  else if (command == &quot;rm&quot;)
-
-  {
-
-   cin \&gt;\&gt; command;
-
-   filemanager-\&gt;deleteFile(filemanager-\&gt;findFile(command,false));
-
-  }
-
-  else if (command == &quot;rmd&quot;)
-
-  {
-
-   cin \&gt;\&gt; command;
-
-   filemanager-\&gt;deleteDir(filemanager-\&gt;findFile(command, true));
-
-  }
-
-  else if (command == &quot;mv&quot;)
-
-  {
-
-   cin \&gt;\&gt; command;
-
-   cin \&gt;\&gt; command1;
-
-   filemanager-\&gt;moveFile(filemanager-\&gt;findFile(command,false), filemanager-\&gt;findFile(command1,true));
-
-  }
-
-  else if (command == &quot;mvd&quot;)
-
-  {
-
-   cin \&gt;\&gt; command;
-
-   cin \&gt;\&gt; command1;
-
-   filemanager-\&gt;moveDir(filemanager-\&gt;findFile(command, true), filemanager-\&gt;findFile(command1, true));
-
-  }
-
-  else if (command == &quot;cp&quot;)
-
-  {
-
-   cin \&gt;\&gt; command;
-
-   cin \&gt;\&gt; command1;
-
-   filemanager-\&gt;copyFile(filemanager-\&gt;findFile(command, false), filemanager-\&gt;findFile(command1, true));
-
-  }
-
-  else if (command == &quot;cpd&quot;)
-
-  {
-
-   cin \&gt;\&gt; command;
-
-   cin \&gt;\&gt; command1;
-
-   filemanager-\&gt;copyDir(filemanager-\&gt;findFile(command, true), filemanager-\&gt;findFile(command1, true));
-
-  }
-
-  else if (command == &quot;vi&quot;)
-
-  {
-
-   cin \&gt;\&gt; command;
-
-   if (filemanager-\&gt;findFile(command, false)!= NULL)
-
-   {
-
-    cout \&lt;\&lt; &quot;Enter your string here:&quot;;
-
-    cin \&gt;\&gt; command1;
-
-    filemanager-\&gt;editText(filemanager-\&gt;findFile(command, false), command1);
-
-   }
-
-   else
-
-   {
-
-    cout \&lt;\&lt; &quot;Can&#39;t find this file!&quot;;
-
-   }
-
-  }
-
-  else if (command == &quot;cat&quot;)
-
-  {
-
-   cin \&gt;\&gt; command;
-
-   if (filemanager-\&gt;findFile(command, false) != NULL)
-
-   {
-
-    cout \&lt;\&lt; \*filemanager-\&gt;catText(filemanager-\&gt;findFile(command, false)) \&lt;\&lt; endl;
-
-   }
-
-   else
-
-   {
-
-    cout \&lt;\&lt; &quot;Can&#39;t find this file!&quot;;
-
-   }
-
-  }
-
-  else if (command == &quot;rename&quot;)
-
-  {
-
-   cin \&gt;\&gt; command;
-
-   cin \&gt;\&gt; command1;
-
-   filemanager-\&gt;renameFile(command1, filemanager-\&gt;findFile(command, false));
-
-  }
-
-  else if (command == &quot;renamed&quot;)
-
-  {
-
-   cin \&gt;\&gt; command;
-
-   cin \&gt;\&gt; command1;
-
-   filemanager-\&gt;renameFile(command1, filemanager-\&gt;findFile(command,true));
-
-  }
-
-  else if (command == &quot;df&quot;)
-
-  {
-
-   filemanager-\&gt;showDf();
-
-  }
-
-  else if (command == &quot;exit&quot;)
-
-  {
-
-   break;
-
-  }
-
-  else
-
-  {
-
-   cout \&lt;\&lt; &quot;Wrong command!Please try again.Use \&quot;help\&quot; to see all commands.&quot;\&lt;\&lt;endl;
-
-  }
-
- }
-
+	string command;
+	string command1;
+	cout << "Welcome to LinuxFileManager!" << endl;
+	cout << "Use \"help\" to see what you can do." << endl;
+	while (1) 
+	{
+		cout << "ubuntu@ubuntu:";
+		filemanager->showPWD(filemanager->getNowdir());
+		cout<<"~$ ";
+		cin >> command;
+		if (command == "help")
+		{
+			cout << "ls\t\t\t\tList information about the FILEs (the current directory by default)" << endl;
+			cout << "pwd\t\t\t\tShow absolute path" << endl;
+			cout << "cd DIRECTORY\t\t\tEnter CHILD-DIRECTORY(use ./ enter Parent DIRECTORY)" << endl;
+			cout << "mkdir DIRECTORY\t\tCreate the DIRECTORY(ies), if they do not already exist." << endl;
+			cout << "touch FILE\t\t\tUpdate the access and modification times of each FILE to the current time." << endl;
+			cout << "rm FILE\t\t\t\tRemove (unlink) the FILE(s)" << endl;
+			cout << "rmd DIRECTORY\t\t\tRemove directories and their contents recursively" << endl;
+			cout << "mv SOURCE TARGET\t\tMove SOURCE(s) to DIRECTORY" << endl;
+			cout << "mvd SOURCEDIRECTORY TARGET\tMove SOURCEDIRECTORY to DIRECTORY" << endl;
+			cout << "cp SOURCE TARGET\t\tCopy SOURCE to DIRECTORY" << endl;
+			cout << "cpd SOURCEDIRECTORY TARGET\tCopy SOURCEDIRECTORY to DIRECTORY" << endl;
+			cout << "vi FILE\t\t\t\tEDIT FILE" << endl;
+			cout << "cat FILE\t\t\tConcatenate FILE to standard output" << endl;
+			cout << "rename FILE TARGETNAME\t\tRename file" << endl;
+			cout << "renamed DIRECTORY TARGETNAME\tRename dictionary" << endl;
+			cout << "df\t\t\t\tShow information about the file system" << endl;
+		}
+		else if (command == "ls")
+		{
+			filemanager->showFile();
+		}
+		else if (command == "cd")
+		{
+			cin >> command;
+			filemanager->enterDir(command);		
+		}
+		else if (command == "pwd")
+		{
+			filemanager->showPWD(filemanager->getNowdir());
+			cout << endl;
+		}
+		else if (command == "mkdir")
+		{
+			cin >> command;
+			filemanager->createDir(command);
+		}
+		else if (command == "touch")
+		{
+			cin >> command;
+			filemanager->createFile(command);
+		}
+		else if (command == "rm")
+		{
+			cin >> command;
+			filemanager->deleteFile(filemanager->findFile(command,false));
+		}
+		else if (command == "rmd")
+		{
+			cin >> command;
+			filemanager->deleteDir(filemanager->findFile(command, true));
+		}
+		else if (command == "mv")
+		{
+			cin >> command;
+			cin >> command1;
+			filemanager->moveFile(filemanager->findFile(command,false), filemanager->findFile(command1,true));
+		}
+		else if (command == "mvd")
+		{
+			cin >> command;
+			cin >> command1;
+			filemanager->moveDir(filemanager->findFile(command, true), filemanager->findFile(command1, true));
+		}
+		else if (command == "cp")
+		{
+			cin >> command;
+			cin >> command1;
+			filemanager->copyFile(filemanager->findFile(command, false), filemanager->findFile(command1, true));
+		}
+		else if (command == "cpd")
+		{
+			cin >> command;
+			cin >> command1;
+			filemanager->copyDir(filemanager->findFile(command, true), filemanager->findFile(command1, true));
+		}
+		else if (command == "vi")
+		{
+			cin >> command;
+			if (filemanager->findFile(command, false)!= NULL)
+			{
+				cout << "Enter your string here:";
+				cin >> command1;
+				filemanager->editText(filemanager->findFile(command, false), command1);
+			}
+			else
+			{
+				cout << "Can't find this file!";
+			}
+		}
+		else if (command == "cat")
+		{
+			cin >> command;
+			if (filemanager->findFile(command, false) != NULL)
+			{
+				cout << *filemanager->catText(filemanager->findFile(command, false)) << endl;
+			}
+			else
+			{
+				cout << "Can't find this file!";
+			}
+
+		}
+		else if (command == "rename")
+		{
+			cin >> command;
+			cin >> command1;
+			filemanager->renameFile(command1, filemanager->findFile(command, false));
+		}
+		else if (command == "renamed")
+		{
+			cin >> command;
+			cin >> command1;
+			filemanager->renameFile(command1, filemanager->findFile(command,true));
+		}
+		else if (command == "df")
+		{
+			filemanager->showDf();
+		}
+		else if (command == "exit")
+		{
+			break;
+		}
+		else
+		{
+			cout << "Wrong command!Please try again.Use \"help\" to see all commands."<<endl;
+		}
+	}
+	
 }
-
 
 
 int main() {
-
- FileManager \*filemanager = new FileManager();
-
- StartMenu(filemanager);
-
- return 0;
-
+	FileManager *filemanager = new FileManager();
+	StartMenu(filemanager);
+	return 0;
 }
+```
 
 #### 3.5 部分函数
 
@@ -590,151 +378,86 @@ int main() {
 
  创建文件函数需要一个文件名作为参数，默认父目录为当前目录，其他成员信息根据情况自动生成。
 
-knode\* FileManager::createFile(string name)
-
+```C++
+knode* FileManager::createFile(string name)
 {
-
- //如果已经存在则不允许生成
-
- if (nowdir-\&gt;isDuplicate(name, false))
-
- {
-
-  cout \&lt;\&lt; &quot;There is already a \&quot;&quot; \&lt;\&lt; name \&lt;\&lt; &quot;\&quot; in parent dictionary!&quot; \&lt;\&lt; endl;
-
- }
-
- else
-
- {
-
-  knode \*tmp = new knode(name, false, nowdir);
-
-  //父目录子节点列表加入当前knode
-
-  nowdir-\&gt;addChildnode(tmp);
-
-  //加入knode表
-
-  fileblocks.push\_back(tmp);
-
-  usedspace += tmp-\&gt;getbytesize();
-
-  freespace = maxspace - usedspace;
-
-  //cout \&lt;\&lt; &quot;Create &quot; \&lt;\&lt; tmp-\&gt;getfilename() \&lt;\&lt; &quot; completed&quot; \&lt;\&lt; endl;
-
-  return tmp;
-
- }
-
- return NULL;
-
+	//如果已经存在则不允许生成
+	if (nowdir->isDuplicate(name, false))
+	{
+		cout << "There is already a \"" << name << "\" in parent dictionary!" << endl;
+	}
+	else
+	{
+		knode *tmp = new knode(name, false, nowdir);
+		//父目录子节点列表加入当前knode
+		nowdir->addChildnode(tmp);
+		//加入knode表
+		fileblocks.push_back(tmp);
+		usedspace += tmp->getbytesize();
+		freespace = maxspace - usedspace;
+		//cout << "Create " << tmp->getfilename() << " completed" << endl;
+		return tmp;
+	}
+	return NULL;
 }
+```
 
 ##### 3.5.1 递归删除目录函数
 
-void  FileManager::deleteDir(knode \*node)
-
+```C++
+void  FileManager::deleteDir(knode *node)
 {
-
- if (node == NULL)
-
- {
-
-  cout \&lt;\&lt; &quot;Can&#39;t find this dictionary!&quot; \&lt;\&lt; endl;
-
-  return;
-
- }
-
- if (node-\&gt;isdir == false)
-
- {
-
-  cout \&lt;\&lt; &quot;Can&#39;t delete file!Please use rm.&quot; \&lt;\&lt; endl;
-
-  return;
-
- }
-
- //根目录不允许删除
-
- if (node-\&gt;getNodeid() == 0)
-
- {
-
-  cout \&lt;\&lt; &quot;Can&#39;t delete root dictionary!&quot; \&lt;\&lt; endl;
-
-  return;
-
- }
-
- //当子目录不为空时递归删除所有子目录
-
- for (vector\&lt;knode\*\&gt;::iterator it = node-\&gt;getchildlist().begin(); it != node-\&gt;getchildlist().end()&amp;&amp; !node-\&gt;getchildlist().empty();++it)
-
- {
-
-  if ((\*it)-\&gt;isdir == true)
-
-  {
-
-   //为目录时递归调用
-
-   deleteDir(\*it);
-
-  }
-
-  else
-
-  {
-
-   //为文件时直接删除
-
-   deleteFile(\*it);
-
-  }
-
- }
-
- //取消与父目录的连接
-
- node-\&gt;getParent()-\&gt;removeChild(node);
-
- //将子目录文件信息移除出knode表
-
- for (vector\&lt;knode\*\&gt;::iterator fbit = fileblocks.begin(); fbit != fileblocks.end();)
-
- {
-
-  if (\*fbit == node)
-
-  {
-
-   fileblocks.erase(fbit);
-
-   cout \&lt;\&lt; &quot;Delete &quot; \&lt;\&lt; node-\&gt;getfilename() \&lt;\&lt; &quot; completed&quot; \&lt;\&lt; endl;
-
-   break;
-
-  }
-
-  else
-
-  {
-
-   ++fbit;
-
-  }
-
- }
-
- delete node;
-
- return;
-
+	if (node == NULL)
+	{
+		cout << "Can't find this dictionary!" << endl;
+		return;
+	}
+	if (node->isdir == false)
+	{
+		cout << "Can't delete file!Please use rm." << endl;
+		return;
+	}
+	//根目录不允许删除
+	if (node->getNodeid() == 0)
+	{
+		cout << "Can't delete root dictionary!" << endl;
+		return;
+	}
+	//当子目录不为空时递归删除所有子目录
+	for (vector<knode*>::iterator it = node->getchildlist().begin(); it != node->getchildlist().end()&& !node->getchildlist().empty();++it)
+	{
+		if ((*it)->isdir == true)
+		{
+			//为目录时递归调用
+			deleteDir(*it);
+		}
+		else
+		{
+			//为文件时直接删除
+			deleteFile(*it);
+		}
+	}
+	//取消与父目录的连接
+	node->getParent()->removeChild(node);
+	//将子目录文件信息移除出knode表
+	for (vector<knode*>::iterator fbit = fileblocks.begin(); fbit != fileblocks.end();)
+	{
+		if (*fbit == node)
+		{
+			fileblocks.erase(fbit);
+			
+			cout << "Delete " << node->getfilename() << " completed" << endl;
+			break;
+		}
+		else
+		{
+			++fbit;
+		}
+	}
+	delete node;
+	return;
 }
+```
 
 ### 四、 **实验结果**
 
